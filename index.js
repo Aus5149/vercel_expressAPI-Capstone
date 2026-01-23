@@ -7,7 +7,13 @@ const { DATABASE_STRING } = process.env;
 
 // we create an express ap
 let app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://capstone-project-starlight-rhythm.vercel.app",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true,
+  }),
+);
 
 // we tell the express app that frontend will send the json data
 app.use(express.json());
@@ -47,7 +53,7 @@ app.post("/signup", async (req, res) => {
     if (result.rows.length > 0) {
       res.status(400).json({ error: "Email already exist" });
     }
-  } catch {
+  } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Database Error" });
   }
